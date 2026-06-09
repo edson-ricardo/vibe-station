@@ -1,0 +1,327 @@
+:root {
+    --bg-universe: #060609; /* Preto azulado bem profundo */
+    --glass-bg: rgba(18, 18, 26, 0.85); 
+    --glass-border: rgba(255, 255, 255, 0.15); 
+    --text-main: #ffffff; 
+    --text-muted: #e2e8f0; /* Cinza bem claro e nítido */
+    --text-dim: #a1a1aa; 
+    
+    --neon-purple: #c084fc; 
+    --neon-pink: #f472b6;
+    --neon-green: #34d399;
+    
+    --current-neon: var(--neon-purple);
+    --current-glow: rgba(192, 132, 252, 0.3);
+}
+
+body.modo-foco {
+    --current-neon: var(--neon-pink);
+    --current-glow: rgba(244, 114, 182, 0.3);
+    background: radial-gradient(circle at 50% 0%, rgba(244, 114, 182, 0.15) 0%, var(--bg-universe) 70%);
+}
+
+body.modo-relax {
+    background: radial-gradient(circle at 50% 0%, rgba(192, 132, 252, 0.12) 0%, var(--bg-universe) 70%);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+body {
+    background-color: var(--bg-universe);
+    color: var(--text-main);
+    min-height: 100vh;
+    padding: 30px;
+}
+
+.app-grid {
+    display: grid;
+    grid-template-columns: 1fr 450px;
+    gap: 25px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.glass-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 25px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+}
+
+.app-header {
+    margin-bottom: 35px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo h1 {
+    font-size: 2.4rem;
+    font-weight: 800;
+    color: var(--text-main);
+}
+
+.logo h1 span {
+    color: var(--current-neon);
+    text-shadow: 0 0 15px var(--current-neon);
+}
+
+.neon-icon {
+    font-size: 2rem;
+    color: var(--current-neon);
+    filter: drop-shadow(0 0 8px var(--current-neon));
+}
+
+/* LEGENDA DA LOGO CORRIGIDA (Super visível agora) */
+.subtitle {
+    color: #cbd5e1; 
+    font-size: 1rem;
+    margin-top: 6px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+}
+
+.input-group {
+    display: flex;
+    align-items: center;
+    background: #000000; 
+    border: 1px solid rgba(255, 255, 255, 0.25); 
+    border-radius: 12px;
+    padding: 16px 20px;
+}
+
+.input-icon {
+    color: var(--current-neon); 
+    font-size: 1.3rem;
+    margin-right: 15px;
+}
+
+.input-group input {
+    background: none;
+    border: none;
+    color: #ffffff; 
+    font-size: 1.1rem;
+    width: 100%;
+    outline: none;
+    font-weight: 600;
+}
+
+.input-group input::placeholder {
+    color: #94a3b8; /* Cor do placeholder corrigida */
+}
+
+.section-timer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 35px 20px;
+}
+
+/* Espaçamento do seletor de tempo */
+.control-tempo-container {
+    margin-bottom: 25px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 10px 20px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.control-tempo-container label {
+    font-size: 0.95rem;
+    color: #ffffff;
+    font-weight: 700;
+}
+
+.select-vibe {
+    background: #09090e;
+    border: 1px solid var(--current-neon);
+    color: #ffffff;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.status-badge {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 6px 18px;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    color: #ffffff;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.timer-display {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 7.5rem;
+    font-weight: 400;
+    color: #ffffff;
+    margin-bottom: 30px;
+    text-shadow: 0 0 25px var(--current-glow);
+}
+
+.timer-controls {
+    display: flex;
+    gap: 15px;
+}
+
+.btn {
+    border: none;
+    padding: 14px 32px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    border-radius: 12px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: 0.2s;
+}
+
+.btn-primary {
+    background: var(--current-neon);
+    color: #000000; 
+    box-shadow: 0 0 20px var(--current-glow);
+}
+
+.btn-primary:hover {
+    transform: scale(1.03);
+}
+
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.col-sidebar h3 {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: #ffffff;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.spotify-wrapper {
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.mixer-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.btn-ambient {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: #e2e8f0;
+    border-radius: 12px;
+    padding: 18px 10px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+}
+
+.btn-ambient.ativo {
+    background: rgba(192, 132, 252, 0.25);
+    border-color: var(--neon-purple);
+    color: #ffffff;
+    box-shadow: 0 0 15px rgba(192, 132, 252, 0.4);
+}
+
+.stats-scroll {
+    max-height: 220px;
+    overflow-y: auto;
+}
+
+.loading-text {
+    color: #cbd5e1;
+    font-size: 1rem;
+    text-align: center;
+    padding: 15px 0;
+}
+
+.card-disciplina {
+    background: #000000;
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    border-left: 4px solid var(--neon-green);
+}
+
+.card-disciplina .info-meta {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 6px;
+}
+
+.card-disciplina .nome-materia {
+    font-weight: 700;
+}
+
+.card-disciplina .tempo-acumulado {
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--neon-green);
+    font-weight: 700;
+}
+
+.progress-bar-bg {
+    background: rgba(255, 255, 255, 0.1);
+    height: 8px;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress-bar-fill {
+    background: var(--neon-green);
+    height: 100%;
+    width: 0%;
+}
+
+@media (max-width: 1024px) {
+    .app-grid { grid-template-columns: 1fr; }
+}
+
+/* Quando entrar em modo descanso, o fundo ganha um tom verde/azul relaxante de forma suave */
+body.modo-descanso {
+    background: linear-gradient(135deg, #12221a 0%, #0d161d 100%) !important;
+    transition: background 0.8s ease-in-out;
+}
+
+/* Garante transição suave no modo padrão/foco também */
+body {
+    transition: background 0.8s ease-in-out;
+}
+
+
+/* Feedback visual para o botão de ambiente ativo */
+.btn-ambient.active {
+    border-color: #bd93f9 !important; /* Roxo neon do seu app */
+    box-shadow: 0 0 12px rgba(189, 147, 249, 0.4);
+    background-color: rgba(189, 147, 249, 0.1) !important;
+}
